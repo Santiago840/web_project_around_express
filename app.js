@@ -1,18 +1,35 @@
+
 const express = require('express');
-const cardRouter = require('./routes/cards');
+const mongoose = require('mongoose');
+
 const userRouter = require('./routes/users');
+const cardRouter = require('./routes/cards');
 
 const { PORT = 3000 } = process.env;
 
 const app = express();
 
-app.use('/cards', cardRouter);
-app.use('/users', userRouter);
+mongoose.connect('mongodb://127.0.0.1:27017/aroundb')
+  .then(() => {
+    console.log('Conectado a MongoDB');
+  })
+  .catch((err) => {
+    console.log('Error connecting to MongoDB:', err);
+  });
 
-app.use((req, res) => {
-  res.status(404).json({ message: 'Recurso solicitado no encontrado' });
+app.use(express.json());
+
+app.use((req, res, next) => {
+  req.user = {
+    _id: '5d8b8592978f8bd833ca8133',
+  };
+
+  next();
 });
 
+app.use('/users', userRouter);
+app.use('/cards', cardRouter);
+
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log(`Servidor escuchando en el puerto ${PORT}`);
 });

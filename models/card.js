@@ -12,7 +12,7 @@ const cardSchema = new mongoose.Schema({
     required: true,
     validate: {
       validator(value) {
-        return /^https?:\/\/(www\.)?[\w.-]+\.[a-z]{2,}\/[a-zA-Z0-9._~:/?%#\[\]@!$&'()*+,;=-]*#?$/i.test(value);
+        return /^https?:\/\/(www\.)?[\w.-]+\.[a-z]{2,}\/[a-zA-Z0-9._~:/?%#[\]@!$&'()*+,;=-]*#?$/i.test(value);
       },
       message: 'El enlace de la imagen no es válido',
     },
